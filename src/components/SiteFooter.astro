@@ -1,6 +1,8 @@
 ---
 // The footer every page shares: the sample notice with the photos' credits, and the Pinies who made the site.
 import { getCollection } from "astro:content";
+import AstroMark from "./AstroMark.astro";
+import PiniesFaces from "./PiniesFaces.astro";
 
 interface Props {
 	desk?: boolean;
@@ -21,8 +23,11 @@ const photos = (await getCollection("photos")).sort((a, b) => a.data.order - b.d
 				))
 			} on Unsplash.
 		</span>
-		<span class="whitespace-nowrap">
-			A Piny template preview. Made by the Pinies in <a class="font-medium text-tertiary-950 dark:text-tertiary-200" href="https://piny.studio/home/"><img class="me-1 inline-block size-5 align-middle" src="/brand/piny-studio-mark.png" width="20" height="20" alt="" />Piny Studio</a>
-		</span>
+		<div class="flex flex-wrap items-end gap-x-3 gap-y-2">
+			<PiniesFaces size={36} id="footer-pinies" />
+			<span>
+				A Piny template preview. Made by the Pinies in <a class="whitespace-nowrap font-medium text-tertiary-950 dark:text-tertiary-200" href="https://piny.studio/home/"><img class="me-1 inline-block size-5 align-middle" src="/brand/piny-studio-mark.png" width="20" height="20" alt="" />Piny Studio</a>, on <a class="whitespace-nowrap font-medium text-tertiary-950 dark:text-tertiary-200" href="https://astro.build/"><AstroMark />Astro</a>.
+			</span>
+		</div>
 	</div>
 </footer>
