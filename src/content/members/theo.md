@@ -3,7 +3,7 @@
 sample: true
 name: Theo
 pronoun: him
-photo: { id: photo-1767175620484-1ed37931a0d1, alt: Theo }
+photo: { src: ../../assets/photos/member-theo.jpg, alt: Theo }
 line: Retired engineer, chess
 byline: Member since 2022
 since: June 2022

@@ -1,4 +1,4 @@
-// The small helpers the pages share: the photos' addresses, the members in order, and who is signed in.
+// The small helpers the pages share: the members in order, the posts, and who is signed in.
 import type { APIContext } from "astro";
 import { getCollection, getEntry, type CollectionEntry } from "astro:content";
 
@@ -7,10 +7,6 @@ export type Draft = { id: string; title: string; body: string; createdAt: number
 
 /** The most drafts one session keeps; the oldest goes first. */
 export const draftLimit = 5;
-
-/** A photo on Unsplash at the width it is shown, linked and never copied. */
-export const photoUrl = (id: string, width: number) =>
-	`https://images.unsplash.com/${id}?w=${width}&q=75&auto=format&fit=crop`;
 
 export async function members() {
 	return (await getCollection("members")).sort((a, b) => a.data.order - b.data.order);

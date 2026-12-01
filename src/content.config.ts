@@ -1,22 +1,23 @@
 // The club's words live here as content, so a person or the Pinies change them without touching code: the members
 // in src/content/members and the posts on the board in src/content/posts. All of it is sample content.
-import { defineCollection, reference } from "astro:content";
+import { defineCollection, reference, type SchemaContext } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-/** A photo on Unsplash, by its id, with its alternative text. It is linked, never copied. */
-const photo = z.object({
-	id: z.string().regex(/^photo-[\w-]+$/),
-	alt: z.string(),
-});
+/** A photo from Unsplash, kept in src/assets/photos: its file, from the content file, and its alternative text. */
+const photo = (image: SchemaContext["image"]) =>
+	z.object({
+		src: image(),
+		alt: z.string(),
+	});
 
 const members = defineCollection({
 	loader: glob({ pattern: "*.md", base: "./src/content/members" }),
-	schema: z.object({
+	schema: ({ image }) => z.object({
 		name: z.string(),
 		/** How the signed-in bar speaks of the member: "keeps her in your session". */
 		pronoun: z.enum(["her", "him", "them"]),
-		photo,
+		photo: photo(image),
 		/** The line on the member's card. */
 		line: z.string(),
 		/** The line under the name on a post they pinned. */
@@ -37,12 +38,12 @@ const members = defineCollection({
 
 const posts = defineCollection({
 	loader: glob({ pattern: "*.md", base: "./src/content/posts" }),
-	schema: z.object({
+	schema: ({ image }) => z.object({
 		title: z.string(),
 		author: reference("members"),
 		/** A note on paper, or an event on oxblood. */
 		kind: z.enum(["note", "event"]).default("note"),
-		photo: photo.optional(),
+		photo: photo(image).optional(),
 		replies: z.number().int().nonnegative().optional(),
 		going: z.number().int().nonnegative().optional(),
 		when: z.string().optional(),
@@ -58,7 +59,7 @@ const posts = defineCollection({
 /** The club's own words on the home page: its name, the hero and the join band. */
 const club = defineCollection({
 	loader: file("src/content/club.json"),
-	schema: z.object({
+	schema: ({ image }) => z.object({
 		name: z.string(),
 		monogram: z.string().max(3),
 		tagline: z.string(),
@@ -67,7 +68,7 @@ const club = defineCollection({
 			title: z.string(),
 			accent: z.string(),
 			text: z.string(),
-			photo,
+			photo: photo(image),
 			/** The sample member the hero's "Try it" button signs in as. */
 			tryMember: reference("members"),
 		}),
@@ -77,7 +78,7 @@ const club = defineCollection({
 	}),
 });
 
-/** Every photo the site shows, credited in the footer. Each is linked from Unsplash, never copied. */
+/** Every photo the site shows, credited in the footer. Each is from Unsplash, kept in src/assets/photos. */
 const photos = defineCollection({
 	loader: file("src/content/photos.json"),
 	schema: z.object({

@@ -3,7 +3,7 @@
 sample: true
 name: Sam
 pronoun: them
-photo: { id: photo-1790065665684-caf71c2bb65f, alt: Sam }
+photo: { src: ../../assets/photos/member-sam.jpg, alt: Sam }
 line: Runs the Tuesday quiz
 byline: Member since 2023
 since: January 2023

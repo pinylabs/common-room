@@ -9,7 +9,7 @@
 			"title": "A room of your own,",
 			"accent": "with people in it.",
 			"text": "Common Room is a members' club above the old post office: a reading room, a long table, and a board where members say what's on.",
-			"photo": { "id": "photo-1741707596397-efaae09503b5", "alt": "People reading in an old library" },
+			"photo": { "src": "../assets/photos/library.jpg", "alt": "People reading in an old library" },
 			"tryMember": "mina"
 		},
 		"memberCount": 140,

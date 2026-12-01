@@ -3,7 +3,7 @@
 sample: true
 name: Mina
 pronoun: her
-photo: { id: photo-1766187428250-05509b1e1edb, alt: Mina }
+photo: { src: ../../assets/photos/member-mina.jpg, alt: Mina }
 line: Walks, bakes, chairs the book group
 byline: Member since 2024
 since: March 2024

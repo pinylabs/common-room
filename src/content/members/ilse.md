@@ -3,7 +3,7 @@
 sample: true
 name: Ilse
 pronoun: her
-photo: { id: photo-1687872613259-87a880cbb48a, alt: Ilse }
+photo: { src: ../../assets/photos/member-ilse.jpg, alt: Ilse }
 line: Illustrator, drawing class
 byline: Runs the drawing class
 since: September 2023

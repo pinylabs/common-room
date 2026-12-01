@@ -2,9 +2,10 @@
 // A member's page: their profile and their posts. When the visitor is signed in as this member, it adds the write box,
 // and the posts they pinned in this session show above the rest as drafts only they can see.
 import { actions, isInputError } from "astro:actions";
+import { Image } from "astro:assets";
 import { getEntry, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import { ago, photoUrl, postMeta, posts, signedIn } from "../../lib/club";
+import { ago, postMeta, posts, signedIn } from "../../lib/club";
 
 const { slug } = Astro.params;
 const member = slug ? await getEntry("members", slug) : undefined;
@@ -41,7 +42,7 @@ const { name } = member.data;
 <Base title={name} desk description={`${name}, a sample member of Common Room.`}>
 	<main class="wrap-desk grid grid-cols-profile items-start gap-10 pt-7.5 pb-20 max-md:grid-cols-1">
 		<aside class="sticky top-5 rounded-profile border border-neutral-200 bg-neutral-50 p-7 text-center max-md:static dark:border-neutral-800 dark:bg-neutral-900">
-			<img class="mx-auto size-37.5 rounded-pill border-4 border-primary-600 object-cover dark:border-primary-400" src={photoUrl(member.data.photo.id, 400)} width="150" height="150" alt={member.data.photo.alt} style={`view-transition-name: member-${member.id}`} />
+			<Image class="mx-auto size-37.5 rounded-pill border-4 border-primary-600 object-cover dark:border-primary-400" src={member.data.photo.src} width={150} height={150} widths={[200, 400]} sizes="150px" loading="eager" alt={member.data.photo.alt} style={`view-transition-name: member-${member.id}`} />
 			<h1 class="mt-4 text-title-md">{name}</h1>
 			<div class="mt-2 leading-body text-neutral-600 dark:text-neutral-400"><Bio /></div>
 			<div class="mt-4 flex flex-wrap justify-center gap-1.5">

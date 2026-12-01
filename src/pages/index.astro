@@ -1,10 +1,11 @@
 ---
 // The home: the hero under its arch, the board of pinned posts, some of the members, and membership.
+import { Image } from "astro:assets";
 import { getEntry } from "astro:content";
 import MemberCard from "../components/MemberCard.astro";
 import Note from "../components/Note.astro";
 import Base from "../layouts/Base.astro";
-import { members, photoUrl, posts, signedIn } from "../lib/club";
+import { members, posts, signedIn } from "../lib/club";
 
 const club = (await getEntry("club", "club"))!.data;
 const tryMember = (await getEntry(club.hero.tryMember))!;
@@ -34,7 +35,7 @@ const me = await signedIn(Astro.session);
 				</div>
 			</div>
 			<figure class="rise aspect-5/6 overflow-hidden rounded-t-arch rounded-b-board border-6 border-neutral-50 shadow-frame max-md:-order-1 max-md:rounded-t-arch-sm max-md:rounded-b-post dark:border-neutral-900" style="--i:1">
-				<img class="block size-full object-cover sepia-25 saturate-90" src={photoUrl(club.hero.photo.id, 1400)} width="1400" height="1680" alt={club.hero.photo.alt} />
+				<Image class="block size-full object-cover sepia-25 saturate-90" src={club.hero.photo.src} width={1400} height={1680} widths={[600, 1000, 1400]} sizes="(max-width: 767px) 100vw, 600px" loading="eager" alt={club.hero.photo.alt} />
 			</figure>
 		</div>
 

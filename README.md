@@ -18,7 +18,7 @@ The words are Astro content collections in `src/content`, so they change without
 - `club.json`: the club's name, the hero, the membership band and the member count.
 - `members/*.md`: one file per member, with their card, profile, the line under their posts, and the draft and suggestion the write box starts with.
 - `posts/*.md`: one file per post on the board; `pinned` puts a post on the home page's board, in that order.
-- `photos.json`: each photo's photographer and page, for the footer's credits.
+- `photos.json`: each photo's photographer and page, for the footer's credits. The files are in `src/assets/photos`; a member, a post or the hero names its photo's file and its words for screen readers.
 
 ## Its look
 
@@ -37,14 +37,14 @@ A real club adds two things this template leaves out: a sign-in provider, so mem
 
 ## Photos
 
-They are linked from Unsplash and never copied into this repository:
+The site's own copies are in `src/assets/photos`, each at the width its largest place needs, and the pages draw them through Astro's `<Image>` with the widths and sizes of each place. Astro's Cloudflare adapter is set to `imageService: "compile"`: it makes WebP at build time for a prerendered page and needs no image binding on Cloudflare. Every page here renders on the server, so on Cloudflare it serves each copy as it is, from the site's own assets. On your own Cloudflare account, `imageService: "cloudflare-binding"` resizes them for each place with a Cloudflare Images binding; Piny's hosting does not offer that binding today.
 
-- Home: the hero, the reading room: [Zoshua Colah](https://unsplash.com/@zoshuacolah) on Unsplash, [Unsplash License](https://unsplash.com/license), linked from [its page](https://unsplash.com/photos/students-study-in-a-beautiful-old-library-JcPr4irSk34), not copied.
-- The board: the drawing class: [Centre for Ageing Better](https://unsplash.com/@ageing_better) on Unsplash, Public Domain and [Unsplash License](https://unsplash.com/license), linked from [its page](https://unsplash.com/photos/women-talking-at-art-class-table-8NDGA3RepNg), not copied.
-- Members: Theo: [Christoph Aigner](https://unsplash.com/@christophaigner) on Unsplash, [Unsplash License](https://unsplash.com/license), linked from [its page](https://unsplash.com/photos/man-in-a-dark-suit-jacket-and-shirt-i8tPCHU4hNY), not copied.
-- Members: Sam: [Adewale Shobaloju](https://unsplash.com/@ogidan) on Unsplash, [Unsplash License](https://unsplash.com/license), linked from [its page](https://unsplash.com/photos/person-in-two-tone-raglan-shirt-XeiMwlsXaUM), not copied.
-- Members: Ilse: [Ionela Mat](https://unsplash.com/@ionelaaaaa) on Unsplash, [Unsplash License](https://unsplash.com/license), linked from [its page](https://unsplash.com/photos/a-black-and-white-photo-of-a-woman-with-her-arms-crossed-vDQ5OBMOAc4), not copied.
-- Members: Mina: [Marina Nazina](https://unsplash.com/@nazinamari) on Unsplash, [Unsplash License](https://unsplash.com/license), linked from [its page](https://unsplash.com/photos/young-woman-in-white-shirt-near-purple-flowers-PPpelk38RD0), not copied.
+- Home: the hero, the reading room: [Zoshua Colah](https://unsplash.com/@zoshuacolah) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/students-study-in-a-beautiful-old-library-JcPr4irSk34), kept as `src/assets/photos/library.jpg`.
+- The board: the drawing class: [Centre for Ageing Better](https://unsplash.com/@ageing_better) on Unsplash, Public Domain and [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/women-talking-at-art-class-table-8NDGA3RepNg), kept as `src/assets/photos/art-table.jpg`.
+- Members: Theo: [Christoph Aigner](https://unsplash.com/@christophaigner) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/man-in-a-dark-suit-jacket-and-shirt-i8tPCHU4hNY), kept as `src/assets/photos/member-theo.jpg`.
+- Members: Sam: [Adewale Shobaloju](https://unsplash.com/@ogidan) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/person-in-two-tone-raglan-shirt-XeiMwlsXaUM), kept as `src/assets/photos/member-sam.jpg`.
+- Members: Ilse: [Ionela Mat](https://unsplash.com/@ionelaaaaa) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/a-black-and-white-photo-of-a-woman-with-her-arms-crossed-vDQ5OBMOAc4), kept as `src/assets/photos/member-ilse.jpg`.
+- Members: Mina: [Marina Nazina](https://unsplash.com/@nazinamari) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/young-woman-in-white-shirt-near-purple-flowers-PPpelk38RD0), kept as `src/assets/photos/member-mina.jpg`.
 
 ## Licence
 
