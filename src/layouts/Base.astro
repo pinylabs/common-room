@@ -19,6 +19,12 @@ const { title, description, desk = false } = Astro.props;
 const club = (await getEntry("club", "club"))!.data;
 const me = await signedIn(Astro.session);
 const fullTitle = title ? `${title} — ${club.name}` : `${club.name} — ${club.tagline}`;
+// A page's address is known when the site's is: from Astro's `site`, which a publish gives a static build as
+// PINY_SITE_URL, or from the request on a page rendered on the server. Without it a page names no canonical address,
+// and its shared picture is a path on the same site.
+const base = Astro.site ?? (Astro.isPrerendered ? undefined : Astro.url);
+const canonical = base && new URL(Astro.url.pathname, base).href;
+const share = base ? new URL("/share.jpg", base).href : "/share.jpg";
 ---
 
 <!doctype html>
@@ -28,6 +34,12 @@ const fullTitle = title ? `${title} — ${club.name}` : `${club.name} — ${club
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{fullTitle}</title>
 		<meta name="description" content={description ?? club.description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description ?? club.description} />
+		<meta property="og:image" content={share} />
+		<meta name="twitter:card" content="summary_large_image" />
+		{canonical && <link rel="canonical" href={canonical} />}
 		<link rel="icon" href="/brand/piny-studio-mark.png" />
 		<Font cssVariable="--font-young-serif" preload={[{ style: "normal" }]} />
 		<Font cssVariable="--font-work-sans" />
