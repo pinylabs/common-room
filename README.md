@@ -4,6 +4,12 @@
 
 A template for a members' club or a small community: a noticeboard where members pin what's on, member profiles, and a sign-in. It renders on the server so a visitor can sign in as a sample member and pin a post that only they can see. Its club, members and posts are made up: Common Room in Northport, Mina, Theo, Ilse and Sam are sample content, and each content file says so.
 
+![Common Room's home page](.piny/preview.webp)
+
+## Demo
+
+Coming: the demo is not live yet. The steps below run the site on your machine.
+
 ## Start it
 
 - **In Piny:** pick it in the Templates tab.
