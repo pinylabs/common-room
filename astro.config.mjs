@@ -9,9 +9,38 @@
 // server too, but it needs a Cloudflare Images binding, which Piny's hosting does not give a site today.
 import cloudflare from "@astrojs/cloudflare";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 
 export default defineConfig({
+	// The fonts are the @fontsource files that the lockfile installs, served from the site itself through Astro's fonts
+	// option: no request to a font service, the first face preloaded, and fallbacks whose metrics match, so text does not move
+	// when a face arrives. Each family keeps its licence, the SIL Open Font License; see the README.
+	fonts: [
+		{
+			provider: fontProviders.local(),
+			name: "Young Serif",
+			cssVariable: "--font-young-serif",
+			fallbacks: ["serif"],
+			display: "swap",
+			options: {
+				variants: [
+					{ src: ["@fontsource/young-serif/files/young-serif-latin-400-normal.woff2"], weight: 400, style: "normal" },
+				],
+			},
+		},
+		{
+			provider: fontProviders.local(),
+			name: "Work Sans",
+			cssVariable: "--font-work-sans",
+			fallbacks: ["sans-serif"],
+			display: "swap",
+			options: {
+				variants: [
+					{ src: ["@fontsource-variable/work-sans/files/work-sans-latin-wght-normal.woff2"], weight: "400 700", style: "normal" },
+				],
+			},
+		},
+	],
 	output: "server",
 	adapter: cloudflare({ imageService: "compile" }),
 	session: {

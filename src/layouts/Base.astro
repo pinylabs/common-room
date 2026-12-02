@@ -1,4 +1,5 @@
 ---
+import { Font } from "astro:assets";
 // The layout every page shares: the signed-in bar while a sample member is in the session, the header, the page,
 // and the footer. `desk` is a member's page: a narrower column and a header with only the mark and the visitor.
 import { getEntry } from "astro:content";
@@ -28,8 +29,8 @@ const fullTitle = title ? `${title} — ${club.name}` : `${club.name} — ${club
 		<title>{fullTitle}</title>
 		<meta name="description" content={description ?? club.description} />
 		<link rel="icon" href="/brand/piny-studio-mark.png" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400..700&display=swap" />
+		<Font cssVariable="--font-young-serif" preload={[{ style: "normal" }]} />
+		<Font cssVariable="--font-work-sans" />
 	</head>
 	<body class="flex min-h-screen flex-col">
 		{me && <SessionBar member={me} desk={desk} />}
