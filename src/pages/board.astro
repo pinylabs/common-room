@@ -15,7 +15,7 @@ const me = await signedIn(Astro.session);
 			{me ? <a href={`/members/${me.id}#write`}>Write on the board →</a> : <a href="/sign-in">Sign in to post →</a>}
 		</div>
 		<div class="board">
-			{all.map((post, i) => <Note post={post} i={i} />)}
+			{all.map((post, i) => <Note post={post} i={i} level={2} />)}
 		</div>
 	</main>
 </Base>

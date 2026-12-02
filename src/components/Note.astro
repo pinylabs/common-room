@@ -8,9 +8,12 @@ import { postMeta } from "../lib/club";
 interface Props {
 	post: CollectionEntry<"posts">;
 	i: number;
+	/** The level of the post's title, one below the heading of the place it stands in: 3 under a section, 2 on the board. */
+	level?: 2 | 3;
 }
 
-const { post, i } = Astro.props;
+const { post, i, level = 3 } = Astro.props;
+const Title = level === 2 ? "h2" : "h3";
 const author = (await getEntry(post.data.author))!;
 const { Content } = await render(post);
 const event = post.data.kind === "event";
@@ -23,7 +26,7 @@ const muted = event ? "text-tertiary-300" : "text-neutral-600";
 		<Image class="size-9 rounded-pill object-cover" src={author.data.photo.src} width={36} height={36} widths={[60, 120]} sizes="36px" loading="eager" alt="" />
 		<span><b class="block">{author.data.name}</b><span class:list={["text-tiny", muted]}>{author.data.byline}</span></span>
 	</a>
-	<h3 class="mt-3.5 mb-2 text-title-xs">{post.data.title}</h3>
+	<Title class="mt-3.5 mb-2 text-title-xs">{post.data.title}</Title>
 	<div class="text-note"><Content /></div>
 	{post.data.photo && <Image class="mt-3 aspect-16/10 w-full rounded-photo object-cover" loading="lazy" src={post.data.photo.src} width={800} height={500} widths={[400, 800]} sizes="(max-width: 767px) 100vw, 320px" alt={post.data.photo.alt} />}
 	<div class:list={["mt-3 flex gap-3.5 text-caption", muted]}>{postMeta(post).map((part) => <span>{part}</span>)}</div>
