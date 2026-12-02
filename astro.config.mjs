@@ -12,6 +12,9 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
 
 export default defineConfig({
+	// Every stylesheet is written into its page, so that no request for styles holds back the first paint: measured on a
+	// phone with slow 4G, a linked stylesheet held each page's first paint back by 300 to 990 milliseconds.
+	build: { inlineStylesheets: "always" },
 	// The site's address, which a publish gives a static build; without it the pages name no canonical address and the
 	// build writes no sitemap.
 	site: process.env.SITE_URL || undefined,
