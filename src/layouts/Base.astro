@@ -20,7 +20,7 @@ const club = (await getEntry("club", "club"))!.data;
 const me = await signedIn(Astro.session);
 const fullTitle = title ? `${title} — ${club.name}` : `${club.name} — ${club.tagline}`;
 // A page's address is known when the site's is: from Astro's `site`, which a publish gives a static build as
-// PINY_SITE_URL, or from the request on a page rendered on the server. Without it a page names no canonical address,
+// SITE_URL, or from the request on a page rendered on the server. Without it a page names no canonical address,
 // and its shared picture is a path on the same site.
 const base = Astro.site ?? (Astro.isPrerendered ? undefined : Astro.url);
 const canonical = base && new URL(Astro.url.pathname, base).href;
