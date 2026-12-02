@@ -17,6 +17,17 @@ Coming: the demo is not live yet. The steps below run the site on your machine.
 
 It needs Node 22 or later and pnpm. `pnpm dev` runs the site in Cloudflare's local runtime, with its session kept in Wrangler's local state under `.wrangler/`.
 
+## Build and deploy it
+
+It renders on the server on Cloudflare Workers. To put it on your own Cloudflare account, sign in with `pnpm exec wrangler login`, then build and deploy:
+
+```sh
+pnpm build
+pnpm exec wrangler deploy
+```
+
+The session store that `wrangler.jsonc` names, a KV namespace bound as `SESSION`, is made by Wrangler on the first deploy. Cloudflare's [Astro guide](https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/) says more.
+
 ## Its words
 
 The words are Astro content collections in `src/content`, so they change without touching code:
