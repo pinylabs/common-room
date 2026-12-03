@@ -37,7 +37,7 @@ const all = await members();
 		<div class="grid grid-cols-members gap-5">
 			{
 				all.map((member) => (
-					<form method="POST" class="reveal rounded-card border border-neutral-200 bg-neutral-50 p-5.5 text-center dark:border-neutral-800 dark:bg-neutral-900">
+					<form method="POST" data-astro-reload class="reveal rounded-card border border-neutral-200 bg-neutral-50 p-5.5 text-center dark:border-neutral-800 dark:bg-neutral-900">
 						<Image class="mx-auto size-23 rounded-pill border-3 border-primary-600 object-cover dark:border-primary-400" loading="lazy" src={member.data.photo.src} width={92} height={92} widths={[150, 300]} sizes="92px" alt="" />
 						<p class="mt-3 font-serif text-title-xs leading-normal">{member.data.name}</p>
 						<p class="mb-4 text-label text-neutral-600 dark:text-neutral-400">{member.data.line}</p>

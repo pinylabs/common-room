@@ -25,7 +25,7 @@ const me = await signedIn(Astro.session);
 						me ? (
 							<a class="btn-brass button" href={`/members/${me.id}`}>Go to your page, {me.data.name}</a>
 						) : (
-							<form method="POST" action="/sign-in" class="contents">
+							<form method="POST" data-astro-reload action="/sign-in" class="contents">
 								<input type="hidden" name="member" value={tryMember.id} />
 								<button type="submit" class="btn-brass button">Try it: sign in as {tryMember.data.name}</button>
 							</form>

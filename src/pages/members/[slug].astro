@@ -59,7 +59,7 @@ const { name } = member.data;
 			<h2 id="write" class="mb-4 text-title">Write on the board</h2>
 			{
 				own ? (
-					<form class="reveal mb-7.5 rounded-field bg-tertiary-100 p-5 text-tertiary-950 shadow-write" method="POST" action={actions.pin}>
+					<form class="reveal mb-7.5 rounded-field bg-tertiary-100 p-5 text-tertiary-950 shadow-write" method="POST" data-astro-reload action={actions.pin}>
 						{formError && <p class="field-error mt-0 mb-3" role="alert">{formError}</p>}
 						<label class="field-label" for="title">Title</label>
 						<input class="field font-serif text-field" id="title" name="title" value={values.title} required minlength="3" maxlength="90" aria-invalid={fieldErrors.title ? "true" : undefined} aria-describedby={fieldErrors.title ? "title-error" : undefined} />
@@ -77,7 +77,7 @@ const { name } = member.data;
 						<p class="text-button">
 							{me ? `You're signed in as ${me.data.name}. ` : ""}Sign in as {name}, a sample member with no password, to write on the board.
 						</p>
-						<form method="POST" action="/sign-in">
+						<form method="POST" data-astro-reload action="/sign-in">
 							<input type="hidden" name="member" value={member.id} />
 							<button type="submit" class="btn-oxblood button">Sign in as {name}</button>
 						</form>

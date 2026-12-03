@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import { Font } from "astro:assets";
 // The layout every page shares: the signed-in bar while a sample member is in the session, the header, the page,
 // and the footer. `desk` is a member's page: a narrower column and a header with only the mark and the visitor.
@@ -43,6 +44,7 @@ const share = base ? new URL("/share.jpg", base).href : "/share.jpg";
 		<link rel="icon" href="/brand/piny-studio-mark.png" />
 		<Font cssVariable="--font-young-serif" preload={[{ style: "normal" }]} />
 		<Font cssVariable="--font-work-sans" />
+		<ClientRouter />
 	</head>
 	<body class="flex min-h-screen flex-col">
 		{me && <SessionBar member={me} desk={desk} />}
